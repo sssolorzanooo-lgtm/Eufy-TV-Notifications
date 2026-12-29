@@ -89,11 +89,18 @@ jobs:
         id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'android' }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             # Strip anything that isn't base64 (Windows line endings, a byte-order mark, spaces).
             printf '%s' "$KEYSTORE_BASE64" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "Keystore: $(stat -c %s "$RUNNER_TEMP/release.jks") bytes"
+            if [ -n "$KEY_ALIAS" ] && [ "$KEY_ALIAS" != "upload" ]; then
+              keytool -changealias -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" -destalias upload -keypass "$KEY_PASSWORD"
+            fi
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
@@ -148,12 +155,18 @@ jobs:
               uT9noW3qOD5IPGh4/SaA6oMU+v635jBNMDEwDQYJYIZIAWUDBAIBBQAEIM96ORGkvhtGXRw/6M4n
               w0w6I/zsYHSYQRx89QNqByOXBBQTUW0VpqYHJHzjASd/Huz5abiRsAICJxA=
           KEY
+            # Rename alias on the temporary runner copy so it matches app/build.gradle.kts (keyAlias = "upload")
+            # without changing the certificate or its SHA-256 fingerprint.
+            keytool -changealias -keystore "$RUNNER_TEMP/shared-debug.p12" -storepass android -alias androiddebugkey -destalias upload -keypass android
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/shared-debug.p12" >> "$GITHUB_ENV"
             echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/shared-debug.p12" >> "$GITHUB_ENV"
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build APK
         env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'android' }}
           SIGNING_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
           SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
           SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'android' }}
