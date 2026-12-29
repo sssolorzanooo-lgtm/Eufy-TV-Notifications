@@ -128,11 +128,3 @@ For detailed instructions, see the [Installation Guide](docs/guide/install.md).
 
 ---
 
-## Testing with ADB
-
-You can manually trigger a test notification using ADB.
-
-### Trigger a Test Pop-up
-
-```bash
-adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --el delay_ms 0
