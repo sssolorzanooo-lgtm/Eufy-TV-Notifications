@@ -8,7 +8,7 @@
 
 **Live camera feeds • Smart camera switching • Motion detection • Customizable pop-ups**
 
-[Download Latest Release](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/releases/latest) · [Installation Guide](docs/guide/install.md) · [Settings Guide](docs/guide/settings.md) · [Report an Issue](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/issues)
+[Download Latest Release](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/releases/latest)
 
 </div>
 
