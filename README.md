@@ -124,7 +124,5 @@ This functionality is experimental and may not work with every Eufy device.
 
 Some Android TV devices require additional ADB commands to enable certain permissions. The built-in setup guide provides instructions when necessary.
 
-For detailed instructions, see the [Installation Guide](docs/guide/install.md).
-
 ---
 
