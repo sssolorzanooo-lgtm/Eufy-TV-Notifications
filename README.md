@@ -97,36 +97,6 @@ Experimental support for additional and newer Eufy devices through the bundled `
 
 This functionality is experimental and may not work with every Eufy device.
 
----
-
-## Screenshots
-
-<div align="center">
-
-### Live Camera Notifications
-
-<img src="docs/screenshots/popup-live.png" width="85%" alt="Live camera notification">
-
-### Doorbell Ring
-
-<img src="docs/screenshots/popup-ringing.png" width="85%" alt="Doorbell ringing notification">
-
-### Full-Screen Camera View
-
-<img src="docs/screenshots/popup-full-screen.png" width="85%" alt="Full-screen camera notification">
-
-### Application Setup
-
-<img src="docs/screenshots/setup.png" width="85%" alt="Application setup guide">
-
-### Application Settings
-
-<img src="docs/screenshots/settings.png" width="85%" alt="Application settings">
-
-### Pop-up Appearance Settings
-
-<img src="docs/screenshots/settings-tv-on.png" width="85%" alt="Pop-up appearance settings">
-
 </div>
 
 ---
@@ -136,7 +106,7 @@ This functionality is experimental and may not work with every Eufy device.
 ### Requirements
 
 - Android TV, Google TV, or compatible Android device.
-- Android 8.0 or newer.
+- Android 7.0 or newer.
 - ARM-based processor.
 - Compatible Eufy doorbell or security camera.
 - Eufy account.
