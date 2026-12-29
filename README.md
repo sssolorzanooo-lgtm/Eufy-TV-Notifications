@@ -1,104 +1,168 @@
 <div align="center">
 
-<img src="docs/brand/logo.svg" width="112" alt="Eufy TV Notifications logo">
-
 # Eufy TV Notifications
 
-**Pop up your Eufy doorbell's live video on Android TV when someone rings or motion is detected.**
+<img src="app/src/main/res/drawable-xxxhdpi/banner.png" width="860" alt="Eufy TV Notifications Banner">
 
-[Website](https://adam-stott-dev.github.io/eufy-tv-doorbell/) ·
-[Download](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases/latest) ·
-[Install guide](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/install.html) ·
-[Settings](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/settings.html) ·
-[Troubleshooting](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/troubleshooting.html)
+### Bring your Eufy doorbell and camera alerts to your TV.
 
-<img src="docs/screenshots/popup-live.png" width="860" alt="A film playing on the TV, with the doorbell's live video in the top right corner showing a courier holding a parcel.">
+**Live camera feeds • Smart camera switching • Motion detection • Customizable pop-ups**
+
+[Download Latest Release](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/releases/latest) · [Installation Guide](docs/guide/install.md) · [Settings Guide](docs/guide/settings.md) · [Report an Issue](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/issues)
 
 </div>
 
-A lightweight background app for Android TV. When your Eufy doorbell rings, or a Eufy camera sees motion, the live view appears on top of whatever is on screen (including the screensaver), then hides itself after a while. No extra hardware: everything runs on the TV box.
+---
 
-> **Status: early.** Tested on an NVIDIA SHIELD TV with a Eufy Video Doorbell E340 and HomeBase S380. See the [plan](docs/PLAN.md).
->
-> Works on 64-bit and 32-bit ARM TV boxes with Android 8.0 or later, from the same APK. 32-bit support is new and has not been tested on a 32-bit box yet: if you try one, please [say how it went](https://github.com/adam-stott-dev/eufy-tv-doorbell/issues).
+## About
+
+Eufy TV Notifications is a lightweight background application for Android TV and compatible Android devices. It brings your Eufy doorbell and security camera notifications directly to your television, displaying live camera feeds whenever a doorbell rings, motion is detected, or a person is identified.
+
+The application allows camera notifications to appear over other applications, including streaming services such as Netflix and YouTube.
+
+This project is a fork of **[Eufy TV Doorbell](https://github.com/adam-stott-dev/eufy-tv-doorbell)**, originally created by **[Adam Stott](https://github.com/adam-stott-dev)**. This fork expands upon the original project with additional functionality, improved settings, multi-camera support, and ongoing development.
 
 ## Features
 
-- Pop-up on ring, motion or person detection, for the camera you choose.
-- Picture-in-picture (size and corner of your choice) or full screen, set separately for when the TV is on and when the pop-up wakes it (full screen by default).
-- Shows over apps, the home screen and the screensaver; can wake the TV, and put it back to sleep afterwards if the pop-up woke it.
-- Configurable duration, audio, quiet hours and cooldown.
-- Video stays on your home network (local P2P to the HomeBase).
-- One APK, published automatically on GitHub Releases. Sign in with your Eufy account in the app.
+### Live Camera Notifications
+
+- Display live camera feeds when a doorbell rings.
+- Trigger notifications from motion and person detection.
+- Picture-in-picture and full-screen viewing modes.
+- Customizable pop-up size, position, duration, and audio.
+- Separate appearance settings for when the TV is on or asleep.
+- Display notifications over other applications and the screensaver.
+- Optionally wake the TV when an event occurs.
+- Automatically return the TV to sleep after a notification closes.
+- Keep video streaming on your local network when possible.
+
+### Multi-Camera Support
+
+- Select multiple Eufy cameras to monitor.
+- Independently configure which cameras can trigger pop-ups.
+- Configure camera switching behavior.
+
+**Follow Motion**
+- Automatically switch to the newest motion or person event.
+- Follow activity across multiple selected cameras.
+- Minimum viewing time helps prevent rapid camera switching.
+
+**Camera Priority**
+- Establish a custom camera priority order.
+- Higher-priority cameras can take over the displayed feed.
+- Person detection takes priority over motion.
+- Doorbell rings always take priority.
+
+### Notification Controls
+
+- Independently enable or disable doorbell, motion, and person notifications.
+- Configure notification cooldown periods.
+- Set quiet hours.
+- Allow doorbell rings during quiet hours while suppressing motion alerts.
+- Automatically extend pop-ups while motion continues.
+- Configure motion snoozing after manually closing a pop-up.
+- Customize snooze duration from 1 to 60 minutes.
+- Doorbell notifications remain available during motion snoozing.
+
+### Appearance and Playback
+
+- Picture-in-picture or full-screen display.
+- Adjustable pop-up size.
+- Four selectable screen positions.
+- Configurable display duration.
+- Audio options:
+  - Always enabled.
+  - Doorbell rings only.
+  - Disabled.
+- Independent settings for TV-on and TV-asleep scenarios.
+- Display camera names and timestamps.
+- Configure Back-button behavior.
+
+### Backup and Restore
+
+- Export application settings to a JSON backup.
+- Restore settings from a previous backup.
+- Automatically validate backup files before restoring.
+- Unknown settings are ignored during restoration.
+- Account credentials, passwords, and authentication tokens are never included in backups.
+
+### Experimental Device Support
+
+Experimental support for additional and newer Eufy devices through the bundled `@mega-yfue/eufy-sdk` backend.
+
+- Designed to help support newer camera models.
+- Can be enabled or disabled from the application.
+- Requires a compatible 64-bit device.
+- Original camera selections and priority settings are preserved and restored when experimental mode is disabled.
+
+This functionality is experimental and may not work with every Eufy device.
+
+---
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![A small Ringing card in the corner of the TV](docs/screenshots/popup-ringing.png)<br>**Someone rings:** a small card shows while the live video connects. | ![The doorbell's video filling the height of the TV](docs/screenshots/popup-full-screen.png)<br>**Full screen:** the default when the pop-up wakes the TV. |
-| ![A setup guide step with an adb command and a QR code](docs/screenshots/setup.png)<br>**Setup guide:** one step at a time, with the command to run if the TV has no screen for it. | ![The sign-in screen with a QR code](docs/screenshots/sign-in.png)<br>**Sign in:** scan the code to type on your phone, or use the remote. |
-| ![The main settings screen](docs/screenshots/settings.png)<br>**Settings:** the essentials on one screen. | ![Pop-up style, size, position, time and sound settings](docs/screenshots/settings-tv-on.png)<br>**Your size, your corner:** style, size, position, time and sound. |
+<div align="center">
 
-<table>
-<tr>
-<td align="center"><img src="docs/screenshots/phone-sign-in-light.png" width="200" alt="The phone sign-in page in light mode"><br><b>Phone sign-in</b>, light</td>
-<td align="center"><img src="docs/screenshots/phone-sign-in-dark.png" width="200" alt="The phone sign-in page in dark mode"><br><b>Phone sign-in</b>, dark</td>
-<td align="center"><img src="docs/screenshots/website-phone.jpg" width="200" alt="The website on a phone in dark mode"><br><b>Website</b> on a phone</td>
-</tr>
-</table>
+### Live Camera Notifications
 
-| | |
-|---|---|
-| ![The website in light mode](docs/screenshots/website-light.jpg)<br>**Website**, light | ![The website in dark mode](docs/screenshots/website-dark.jpg)<br>**Website**, dark |
-| ![The settings page of the documentation](docs/screenshots/website-docs.jpg)<br>**Documentation** | |
+<img src="docs/screenshots/popup-live.png" width="85%" alt="Live camera notification">
 
-The screenshots use sample data: the account and cameras are made up, and the film and camera picture are drawn artwork. The app's screens are rendered from its own code.
+### Doorbell Ring
 
-## Install
+<img src="docs/screenshots/popup-ringing.png" width="85%" alt="Doorbell ringing notification">
 
-1. Download the latest `eufy-tv-doorbell-*.apk` from [Releases](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases).
-2. Install it on the TV: `adb install -r eufy-tv-doorbell-*.apk` (or with an app like Downloader).
-3. Open **Eufy TV Notifications** from the apps row. A setup guide walks you through signing in to Eufy and allowing what the app needs, with a button for each step.
-4. Some TVs, including the SHIELD, have no settings screen for **Show over other apps**, so no button can turn it on. The guide says when, and shows the command to run once from a computer:
-   ```
-   adb shell appops set io.github.adamstottdev.eufytv SYSTEM_ALERT_WINDOW allow
-   ```
-   Don't skip this: without it, Android usually stops the pop-up appearing over other apps. The other optional commands are in the [install guide](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/install.html#commands-from-a-computer).
+### Full-Screen Camera View
 
-If anything stops the pop-ups working later (Eufy signs you out, a verification code is needed, the connection drops for more than a few minutes), a red message appears on screen and repeats until it's fixed. You can change how often in **Advanced**.
+<img src="docs/screenshots/popup-full-screen.png" width="85%" alt="Full-screen camera notification">
 
-## Testing from a computer
+### Application Setup
 
-Show the test pop-up (your chosen camera, live) without touching the TV, optionally after a delay so you can start the screensaver or a video first:
+<img src="docs/screenshots/setup.png" width="85%" alt="Application setup guide">
 
-```
+### Application Settings
+
+<img src="docs/screenshots/settings.png" width="85%" alt="Application settings">
+
+### Pop-up Appearance Settings
+
+<img src="docs/screenshots/settings-tv-on.png" width="85%" alt="Pop-up appearance settings">
+
+</div>
+
+---
+
+## Installation
+
+### Requirements
+
+- Android TV, Google TV, or compatible Android device.
+- Android 8.0 or newer.
+- ARM-based processor.
+- Compatible Eufy doorbell or security camera.
+- Eufy account.
+
+### Installation Instructions
+
+1. Download the latest APK from [GitHub Releases](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notification/releases/latest).
+2. Install the APK on your Android TV or compatible Android device.
+3. Open **Eufy TV Notifications**.
+4. Follow the built-in setup guide.
+5. Sign in to your Eufy account.
+6. Grant the required Android permissions.
+
+**Important:** Display over other apps permission is required for notifications to appear over streaming applications.
+
+Some Android TV devices require additional ADB commands to enable certain permissions. The built-in setup guide provides instructions when necessary.
+
+For detailed instructions, see the [Installation Guide](docs/guide/install.md).
+
+---
+
+## Testing with ADB
+
+You can manually trigger a test notification using ADB.
+
+### Trigger a Test Pop-up
+
+```bash
 adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --el delay_ms 0
-```
-
-For another camera, add `--es live <camera serial>`:
-
-```
-adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --es live <camera serial>
-```
-
-While the live video connects, the pop-up first shows a small card saying what happened ("Ringing" with a bell, "Motion", "Person"). To see a particular card in a test, add `--es look ring` (or `motion`, `person`):
-
-```
-adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --es look ring
-```
-
-## How it works
-
-Eufy has no official API. The app embeds the open-source [eufy-security-client](https://github.com/bropat/eufy-security-client) library, running on a Node.js runtime built into the APK ([aosp-node-runtime](https://github.com/fellow99/aosp-node-runtime)), to sign in, receive ring and motion events, and open the livestream from your HomeBase. The video and sound are decoded natively on the TV. The connection code is in [`bridge/`](bridge/).
-
-Your Eufy password stays on the TV, encrypted with a key held by the Android Keystore, and is only sent to Eufy.
-
-Use a **secondary Eufy account** with your cameras shared to it. Signing in with your main account elsewhere can log your phone app out.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). The app bundles other open-source software, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-## Not affiliated
-
-This project is not affiliated with or endorsed by Eufy or Anker. Eufy is a trademark of Anker Innovations.
