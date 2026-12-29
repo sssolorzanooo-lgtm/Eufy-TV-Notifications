@@ -42,12 +42,11 @@ class EufyTvApp : Application() {
 
     companion object {
         /**
-         * Auto-updates are disabled until this fork's GitHub repository is configured
-         * below (so the app does not pull releases from the original upstream repo).
+         * Auto-updates pull APK releases published by this repository's GitHub Actions workflow.
          */
-        const val UPDATES_ENABLED = false
-        private const val UPDATES_OWNER = ""
-        private const val UPDATES_REPO = ""
+        const val UPDATES_ENABLED = true
+        private const val UPDATES_OWNER = "sssolorzanooo-lgtm"
+        private const val UPDATES_REPO = "Eufy-TV-Notifications"
         private val UPDATES_ASSET_PATTERN = Regex("""eufy-tv-notifications-.*\.apk""")
     }
 }
