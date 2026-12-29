@@ -1,0 +1,6 @@
+{
+  "name": "Eufy TV Notifications",
+  "description": "Android TV app that pops up live video from selected Eufy cameras and doorbells when events occur, with settings backup and restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eufy TV Notifications</string>
+    <string name="channel_name">Doorbell connection</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_running">Running in the background</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="test_device_name">Test</string>
+
+    <string name="event_ring">Doorbell</string>
+    <string name="event_motion">Motion</string>
+    <string name="event_person">Person</string>
+    <string name="event_test">Test pop-up</string>
+    <string name="test_in_15">Test pop-up in 15 seconds. Start the screensaver or open another app to try it.</string>
+
+    <!-- The small card shown while the live video connects -->
+    <string name="popup_card_ring">Ringing</string>
+    <string name="popup_card_motion">Motion</string>
+    <string name="popup_card_person">Person</string>
+    <string name="popup_card_live">Live view</string>
+    <string name="popup_card_test">Test pop-up</string>
+    <string name="popup_card_connecting">%1$s, connecting…</string>
+    <string name="popup_not_signed_in">Sign in to Eufy in the app to see live video</string>
+    <string name="event_live">Live view</string>
+    <string name="popup_close">Close pop-up</string>
+    <string name="popup_no_video">The camera didn\'t send any video. Its HomeBase may be busy or out of reach; try again in a moment.</string>
+    <string name="popup_test_no_video">Test pop-up
+
+Sign in to your Eufy account to see your camera here.</string>
+
+    <string name="overlay_granted">Allowed: the pop-up shows on top of everything</string>
+    <string name="overlay_missing">Not allowed yet, so the pop-up opens full screen instead. From a computer run:\nadb shell appops set %1$s SYSTEM_ALERT_WINDOW allow</string>
+    <string name="battery_ok">Excluded from battery saving</string>
+    <string name="battery_missing">Not excluded. If events arrive late after the TV sleeps, run:\nadb shell dumpsys deviceidle whitelist +%1$s</string>
+
+    <!-- Sign-in -->
+    <string name="sign_in_title">Sign in to Eufy</string>
+    <string name="sign_in_qr">QR code for signing in on your phone</string>
+    <string name="sign_in_qr_text"><b>Easiest: scan this with your phone</b> (on the same Wi-Fi) and enter your details there. You can paste from your password manager.\n\nOr type them on the right.</string>
+    <string name="sign_in_from_phone">Got your details from your phone. Signing in…</string>
+    <string name="sign_in_help">Use the email and password you sign in to the Eufy Security app with.\n\n<b>Tip:</b> a second Eufy account works best. Create one with another email, then in the Eufy app on your phone share your doorbell and cameras with it. Signing in here with your main account can sometimes sign your phone out.\n\nIf you normally sign in to Eufy with Google or Apple, your account has no password: use a second account as above.\n\nTo type on the TV, the Google TV app on your phone has a keyboard that types straight into the TV.\n\nYour password stays on this TV, encrypted with its secure key storage, and is only sent to Eufy.</string>
+    <string name="sign_in_email">Email</string>
+    <string name="sign_in_password">Password</string>
+    <string name="sign_in_password_keep">Password (leave empty to keep the saved one)</string>
+    <string name="sign_in_country">Country code, e.g. GB or US</string>
+    <string name="sign_in_button">Sign in</string>
+    <string name="sign_in_continue">Continue</string>
+    <string name="sign_in_done">Done</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_in_need_email">Enter your Eufy email address.</string>
+    <string name="sign_in_need_password">Enter your Eufy password.</string>
+    <string name="sign_in_need_country">Enter the two-letter code of the country your Eufy account is in, such as GB.</string>
+    <string name="sign_in_checking">Signing in…</string>
+    <string name="sign_in_connecting">Connecting to Eufy…</string>
+    <string name="sign_in_code_sent">Eufy emailed a verification code to %1$s. Type it in to finish signing in.</string>
+    <string name="sign_in_code_hint">Verification code</string>
+    <string name="sign_in_captcha">Eufy wants to check you are a person. Type the characters in the picture.</string>
+    <string name="sign_in_captcha_hint">Characters in the picture</string>
+    <string name="sign_in_ok">Signed in as %1$s.</string>
+    <plurals name="sign_in_ok_cameras">
+        <item quantity="one">Signed in as %1$s. Found %2$d camera.</item>
+        <item quantity="other">Signed in as %1$s. Found %2$d cameras.</item>
+    </plurals>
+    <string name="sign_in_failed">Eufy didn\'t accept the sign-in: %1$s</string>
+    <string name="sign_in_offline">Can\'t reach Eufy right now (%1$s). Trying again by itself.</string>
+
+    <!-- Account status in settings -->
+    <string name="account_signed_out">Not signed in. Select to sign in.</string>
+    <string name="account_connected">%1$s · connected</string>
+    <string name="account_connecting">%1$s · connecting…</string>
+    <string name="account_action">%1$s · needs you to sign in again</string>
+    <string name="account_offline">%1$s · not connected, retrying</string>
+    <string name="cameras_none">Sign in to see your cameras</string>
+    <string name="cameras_none_selected">None selected (no pop-ups)</string>
+
+    <!-- Problems shown on screen -->
+    <string name="problem_sign_in_failed">Eufy TV Notifications: Eufy signed you out (%1$s). Open Eufy TV Notifications to sign in again. Doorbell pop-ups are off until then.</string>
+    <string name="problem_needs_sign_in">Eufy TV Notifications: Eufy needs you to sign in again. Open Eufy TV Notifications to finish. Doorbell pop-ups are off until then.</string>
+    <string name="problem_offline">Eufy TV Notifications can\'t connect to Eufy (%1$s). Doorbell pop-ups won\'t show until it reconnects. Still trying.</string>
+    <string name="problem_no_events">Eufy TV Notifications isn\'t receiving doorbell events from Eufy. Pop-ups may not show. Still trying.</string>
+    <string name="problem_no_overlay">Eufy TV Notifications isn\'t allowed to show over other apps, so pop-ups open full screen. Open the app for how to fix it.</string>
+    <string name="problem_fixed">Eufy TV Notifications is connected again</string>
+    <string name="problem_fix_it">Select to fix it</string>
+    <string name="sleep_permission_ok">Allowed</string>
+    <string name="sleep_permission_missing">Not allowed yet. Select it, then turn on \"Eufy TV Notifications sleep\" in Accessibility.</string>
+    <string name="sleep_permission_adb">Turn on \"Eufy TV Notifications sleep\" in Settings, Accessibility.</string>
+    <string name="sleep_service_label">Eufy TV Notifications sleep</string>
+    <string name="sleep_service_description">Puts the TV back to sleep after a doorbell pop-up woke it. It does not read anything on screen.</string>
+    <string name="test_live">Shows %1$s live, with your current settings</string>
+    <string name="test_signed_out">Sign in to see your camera. Until then it shows an empty pop-up.</string>
+    <string name="test_no_camera_selected">No camera selected. Shows an empty pop-up.</string>
+
+    <!-- Updates -->
+    <string name="version_update_available">%1$s (version %2$s is available)</string>
+    <string name="updates_available">Version %1$s is available. Select to update.</string>
+    <string name="updates_failed">Last check failed: %1$s</string>
+    <string name="updates_last_checked">Up to date. Last checked %1$s.</string>
+    <string name="updates_never_checked">Not checked yet</string>
+    <string name="updates_permission_ok">Allowed</string>
+    <string name="updates_permission_missing">Not allowed yet. Select to open settings, or from a computer: %1$s</string>
+    <string name="updates_permission_adb">This TV has no settings screen for it. Use the adb command shown here from a computer.</string>
+
+    <!-- Backup and restore -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_summary">Save or restore settings (never account or password)</string>
+    <string name="backup_permission_title">Storage access</string>
+    <string name="backup_permission_ok">Allowed</string>
+    <string name="backup_permission_missing_manage">Not allowed yet. Select to open settings, or run from a computer:\n%1$s</string>
+    <string name="backup_permission_missing_legacy">Not allowed yet. Select to allow reading and writing Documents.</string>
+    <string name="backup_permission_adb_title">Storage permission needed</string>
+    <string name="backup_permission_adb_body">This TV does not have a settings screen for all-files access. Run this command once from a computer on the same network:\n\n%1$s</string>
+    <string name="backup_permission_denied">Storage permission is needed to read and write settings backups.</string>
+    <string name="backup_location_title">Backup file</string>
+    <string name="backup_location_exists">%1$s (backup found)</string>
+    <string name="backup_location_missing">%1$s (no backup yet)</string>
+    <string name="backup_save_title">Back up settings</string>
+    <string name="backup_save_summary">Writes preferences to Documents/EufyNotifications/settings-backup.json. Account credentials and tokens are never included.</string>
+    <string name="backup_save_ok_title">Backup saved</string>
+    <string name="backup_save_ok_body">Saved %1$d settings to:\n%2$s\n\nYour Eufy account, password, and tokens were not included.</string>
+    <string name="backup_save_failed_title">Backup failed</string>
+    <string name="backup_restore_title">Restore settings</string>
+    <string name="backup_restore_summary">Reads and validates settings-backup.json, then asks before applying.</string>
+    <string name="backup_restore_confirm_title">Restore settings?</string>
+    <string name="backup_restore_confirm_body">Replace current settings with %1$d settings from the backup? Unknown keys (%2$d) will be ignored. Your Eufy account and password will not be changed.</string>
+    <string name="backup_restore_confirm_button">Restore</string>
+    <string name="backup_restore_cancel_button">Cancel</string>
+    <string name="backup_restore_ok_title">Settings restored</string>
+    <string name="backup_restore_ok_body">Applied %1$d settings. The settings screen has been refreshed.</string>
+    <string name="backup_restore_failed_title">Could not restore settings</string>
+    <string name="backup_restore_failed_no_change">%1$s\n\nNo settings were changed.</string>
+    <string name="backup_ok_button">OK</string>
+
+    <!-- First-run setup guide -->
+    <string name="setup_step_of">Step %1$d of %2$d</string>
+    <string name="setup_welcome_title">Welcome to Eufy TV Notifications</string>
+    <string name="setup_welcome_body">When someone rings your Eufy doorbell, this TV will show its live video for a few seconds.\n\nA few quick steps get it ready: sign in to your Eufy account, then allow what the app needs. Each step has a button that opens the right screen.\n\nSome TVs, including the NVIDIA SHIELD, have no screen for one or two of these. The guide tells you when, and shows a command to run once from a computer instead.</string>
+    <string name="setup_start">Start</string>
+    <string name="setup_later">Set up later</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_open_settings">Open settings</string>
+    <string name="setup_open_again">Open settings again</string>
+    <string name="setup_allowed">✓  Allowed</string>
+    <string name="setup_not_allowed">Not allowed yet</string>
+    <string name="setup_not_allowed_optional">Not allowed yet (optional)</string>
+    <string name="setup_no_screen">This TV has no settings screen for this, so no button can turn it on. Run this once from a computer on the same network (the guide shows how):</string>
+    <string name="setup_cant_find">Couldn\'t find it, or the screen didn\'t offer it? Run this once from a computer on the same network instead:</string>
+    <string name="setup_adb_help">Scan with your phone for step-by-step help, including how to set up adb. This screen updates by itself once it works.</string>
+    <string name="setup_guide_qr">QR code for the setup help page</string>
+
+    <string name="setup_account_title">Eufy account</string>
+    <string name="setup_account_body">Sign in with the email and password you use in the Eufy Security app. You can scan a QR code and type them on your phone, or use the remote.\n\nIf you sign in to Eufy with Google or Apple, your account has no password: create a second Eufy account with an email and password, and share your doorbell with it from the Eufy app.</string>
+    <string name="setup_account_button">Sign in</string>
+    <string name="setup_account_change">Change account</string>
+    <string name="setup_account_none">Not signed in yet</string>
+
+    <string name="setup_overlay_title">Show over other apps</string>
+    <string name="setup_overlay_body">Lets the doorbell video appear on top of whatever you\'re watching, such as Netflix or YouTube. Without it, Android usually blocks the pop-up while another app is open.\n\nIn the screen that opens, find Eufy TV Notifications and turn it on, then press Back.</string>
+    <string name="setup_sleep_title">Put the TV back to sleep</string>
+    <string name="setup_sleep_body">If a ring wakes the TV, the app can put it back to sleep when the pop-up closes. Android only allows this through an accessibility service. It only puts the TV to sleep and reads nothing on screen.\n\nIn the screen that opens, select \"Eufy TV Notifications sleep\" and turn it on, then press Back.</string>
+    <string name="setup_sleep_adb">If you can\'t turn it on there, it can be done from a computer. This command is only shown when no other accessibility service is on, because it replaces them:</string>
+    <string name="setup_battery_title">Stay fast after standby</string>
+    <string name="setup_battery_body">When the TV has been asleep, Android can hold back apps running in the background, so the first ring could be slow. This lets doorbell events through straight away.</string>
+    <string name="setup_updates_title">Install updates</string>
+    <string name="setup_updates_body">The app checks for a new version once a day and offers it on screen. Android needs your OK once before the app can install its own updates.\n\nIn the screen that opens, allow Eufy TV Notifications to install unknown apps, then press Back.</string>
+
+    <string name="setup_finish_title">All set</string>
+    <string name="setup_finish_body">Show a test pop-up to see how it looks. You can change everything else, and run this guide again, from the app\'s settings.</string>
+    <string name="setup_finish_adb">To turn on what\'s left, run these once from a computer on the same network:</string>
+    <string name="setup_summary_on">on</string>
+    <string name="setup_summary_off">off</string>
+    <string name="setup_summary_off_optional">off (optional)</string>
+    <string name="setup_test">Show a test pop-up</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_again">Setup guide</string>
+    <string name="setup_again_summary">Go through sign-in and permissions again</string>
+
+    <!-- Priority device order -->
+    <string name="settings_category_home">Home and account</string>
+    <string name="problem_category_title">Problem</string>
+    <string name="watch_service_title">Watch for doorbell and motion</string>
+    <string name="eufy_account_title">Eufy account</string>
+    <string name="popup_cameras_title">Cameras that pop up</string>
+    <string name="updates_title">Updates</string>
+    <string name="updates_summary">Check for a new version</string>
+    <string name="version_title">Version</string>
+    <string name="settings_category_main">Settings</string>
+    <string name="settings_category_system">Tools and system</string>
+    <string name="settings_category_triggers">Triggers</string>
+    <string name="settings_category_timing">Timing</string>
+    <string name="settings_category_shared">Shared</string>
+    <string name="settings_screen_alerts">Alerts and switching</string>
+    <string name="screen_when_summary">Triggers, switching, snooze, quiet hours</string>
+    <string name="settings_screen_appearance">Pop-up appearance</string>
+    <string name="screen_appearance_summary">Label, Back button, TV on and asleep styles</string>
+    <string name="screen_appearance_summary_device">Label, close button, device on and asleep styles</string>
+    <string name="settings_screen_test">Test and status</string>
+    <string name="settings_screen_test_summary">Setup guide, permissions, test pop-ups</string>
+    <string name="settings_screen_advanced">Connection and advanced</string>
+    <string name="settings_screen_advanced_summary">Local network, standby, reminders, device backend</string>
+    <string name="navigate_back">Back</string>
+    <string name="priority_category_title">Multiple cameras</string>
+    <string name="camera_switching_title">Camera switching</string>
+    <string name="camera_switching_summary_off">Off · first camera stays on screen</string>
+    <string name="camera_switching_summary_follow">Follow motion · newest event wins (min 3 s per camera)</string>
+    <string name="camera_switching_summary_priority">Camera priority · ordered list (rings always take over)</string>
+    <string name="follow_motion_title">Follow motion</string>
+    <string name="follow_motion_summary">Switch to the newest motion or person event from any chosen camera (stays at least 3 seconds). Replaces camera priority while on; rings still take over.</string>
+    <string name="priority_replaced_by_follow">Replaced by Follow motion while it is turned on.</string>
+    <string name="priority_enabled_title">Switch by camera priority</string>
+    <string name="priority_enabled_summary">Higher-priority cameras switch the pop-up. Person events beat motion, and doorbell rings always take over.</string>
+    <string name="priority_manage_title">Priority device order</string>
+    <string name="priority_manage_no_cameras">Sign in to choose camera priority order</string>
+    <string name="priority_manage_need_two">At least 2 cameras are needed for priority switching</string>
+    <string name="priority_manage_empty">Select to choose 2 or more cameras in order</string>
+    <plurals name="priority_manage_with_more">
+        <item quantity="one">%1$s · %2$d not in priority</item>
+        <item quantity="other">%1$s · %2$d not in priority</item>
+    </plurals>
+    <string name="priority_manage_inactive">Set Camera switching to Priority to use this order</string>
+    <string name="settings_summary_quiet">Quiet %1$02d:00–%2$02d:00</string>
+    <string name="settings_summary_switching_follow">Follow motion</string>
+    <string name="settings_summary_switching_priority">Camera priority</string>
+    <string name="priority_dialog_title">Camera priority order</string>
+    <string name="priority_item_included">%1$d. %2$s</string>
+    <string name="priority_item_included_unwatched">%1$d. %2$s (pop-ups off)</string>
+    <string name="priority_item_excluded">%1$s (not in priority)</string>
+    <string name="priority_item_excluded_unwatched">%1$s (not in priority or pop-ups)</string>
+    <string name="priority_action_move_up">Move up</string>
+    <string name="priority_action_move_down">Move down</string>
+    <string name="priority_action_include">Add to priority</string>
+    <string name="priority_action_include_and_watch">Add to priority and pop-ups</string>
+    <string name="priority_action_watch_only">Enable for pop-ups only</string>
+    <string name="priority_action_remove">Remove from priority</string>
+    <string name="priority_action_watch">Also enable for pop-ups</string>
+    <string name="priority_need_two_cameras">At least 2 cameras are required to turn on priority switching.</string>
+    <string name="priority_min_two">Keep at least 2 cameras in priority order while this feature is on.</string>
+    <string name="priority_included_and_watched">Added %1$s to priority and pop-ups.</string>
+    <string name="priority_watch_enabled">Enabled %1$s for pop-ups.</string>
+    <string name="refresh_cameras_button">Refresh cameras</string>
+
+    <!-- Dismiss and snooze -->
+    <string name="snooze_category_title">Dismiss and snooze</string>
+    <string name="snooze_enabled_title">Snooze motion when pop-up is closed</string>
+    <string name="snooze_enabled_summary">Closing a pop-up pauses motion and person alerts for all cameras. Doorbell rings still show.</string>
+    <string name="snooze_minutes_title">Snooze length (minutes)</string>
+    <string name="snooze_minutes_summary">Select it, then use left and right on the remote (1 to 60 minutes).</string>
+    <string name="snooze_status_title">Motion snooze status</string>
+    <string name="snooze_status_inactive">Not snoozed</string>
+    <plurals name="snooze_status_active">
+        <item quantity="one">Snoozed · %1$d min remaining (select to clear)</item>
+        <item quantity="other">Snoozed · %1$d min remaining (select to clear)</item>
+    </plurals>
+    <plurals name="snooze_started">
+        <item quantity="one">Motion snoozed for %1$d minute (rings still show)</item>
+        <item quantity="other">Motion snoozed for %1$d minutes (rings still show)</item>
+    </plurals>
+    <string name="snooze_cleared">Motion snooze cleared.</string>
+
+    <!-- Non-TV ("device") wording variants; TV keeps the original strings above -->
+    <string name="battery_missing_device">Not excluded. If events arrive late after the device sleeps, run:\nadb shell dumpsys deviceidle whitelist +%1$s</string>
+    <string name="sign_in_help_device">Use the email and password you sign in to the Eufy Security app with.\n\n<b>Tip:</b> a second Eufy account works best. Create one with another email, then in the Eufy app on your phone share your doorbell and cameras with it. Signing in here with your main account can sometimes sign your phone out.\n\nIf you normally sign in to Eufy with Google or Apple, your account has no password: use a second account as above.\n\nYour password stays on this device, encrypted with its secure key storage, and is only sent to Eufy.</string>
+    <string name="updates_permission_adb_device">This device has no settings screen for it. Use the adb command shown here from a computer.</string>
+    <string name="backup_permission_adb_body_device">This device does not have a settings screen for all-files access. Run this command once from a computer on the same network:\n\n%1$s</string>
+    <string name="setup_welcome_body_device">When someone rings your Eufy doorbell, this device will show its live video for a few seconds.\n\nA few quick steps get it ready: sign in to your Eufy account, then allow what the app needs. Each step has a button that opens the right screen.\n\nSome devices have no screen for one or two of these. The guide tells you when, and shows a command to run once from a computer instead.</string>
+    <string name="setup_no_screen_device">This device has no settings screen for this, so no button can turn it on. Run this once from a computer on the same network (the guide shows how):</string>
+    <string name="setup_sleep_title_device">Put the device back to sleep</string>
+    <string name="setup_sleep_body_device">If a ring wakes the device, the app can put it back to sleep when the pop-up closes. Android only allows this through an accessibility service. It only puts the device to sleep and reads nothing on screen.\n\nIn the screen that opens, select \"Eufy TV Notifications sleep\" and turn it on, then press Back.</string>
+    <string name="setup_battery_body_device">When the device has been asleep, Android can hold back apps running in the background, so the first ring could be slow. This lets doorbell events through straight away.</string>
+    <string name="cat_awake_device">When the device is on</string>
+    <string name="cat_asleep_device">When the device is asleep</string>
+    <string name="wake_screen_title_device">Wake the device</string>
+    <string name="wake_screen_summary_device">Off: no pop-up while the device is asleep</string>
+    <string name="sleep_after_title_device">Put the device back to sleep afterwards</string>
+    <string name="sleep_after_summary_device">Not if you close the pop-up manually</string>
+    <string name="sleep_permission_title_device">Allow putting the device to sleep</string>
+    <string name="test_popup_delayed_summary_device">Time to open another app, start the screensaver or put the device to sleep first</string>
+    <string name="keep_awake_title_device">Stay connected while the device sleeps</string>
+    <string name="popup_size_summary_device">Drag the slider to set how tall the pop-up is (% of the screen).</string>
+    <string name="snooze_minutes_summary_device">Drag the slider to choose 1 to 60 minutes.</string>
+    <string name="back_closes_title_device">Close button and Back dismiss the pop-up</string>
+    <string name="back_closes_summary_device">Shows an on-screen × button and lets Back close the pop-up</string>
+
+    <!-- Experimental Eufy Mega device support -->
+    <string name="experimental_category_title">Experimental</string>
+    <string name="experimental_add_devices_title">Experimental Add Devices</string>
+    <string name="experimental_add_devices_summary">Use @mega-yfue/eufy-sdk (%1$s) for newer cameras like eufyCam C37 (T814X). Turn off anytime to restore original settings.</string>
+    <string name="experimental_add_devices_summary_static">Use @mega-yfue/eufy-sdk for newer cameras like eufyCam C37 (T814X). Turn off anytime to restore original settings.</string>
+    <string name="experimental_add_devices_unsupported">Requires a 64-bit device (Node.js 24+). This 32-bit device uses Node.js 18 and stays on the standard backend.</string>
+    <string name="experimental_confirm_title">Enable Experimental Add Devices?</string>
+    <string name="experimental_confirm_body">This switches to the bundled @mega-yfue/eufy-sdk (%1$s, Apache-2.0) in a separate session folder (files/eufy-mega) so newer cameras such as eufyCam C37 (T814X) can be discovered and tested.\n\nYour original camera selection and priority order will be saved and restored exactly if you turn this off. Eufy may ask for 2FA or captcha the first time you connect.</string>
+    <string name="experimental_confirm_enable">Enable</string>
+    <string name="experimental_enabled_toast">Experimental mode enabled. Reconnecting…</string>
+    <string name="experimental_disabled_toast">Experimental mode disabled. Original settings restored.</string>
+    <string name="experimental_refresh_title">Refresh devices &amp; check updates</string>
+    <string name="experimental_refresh_never">Re-queries your Eufy devices and checks npm for newer @mega-yfue/eufy-sdk releases. Installed: %1$s</string>
+    <string name="experimental_refresh_checking">Refreshing devices and checking @mega-yfue/eufy-sdk…</string>
+    <string name="experimental_refresh_up_to_date">Up to date (installed %1$s) · checked %2$s</string>
+    <string name="experimental_refresh_update_available">Newer SDK %1$s available on npm (installed %2$s). An app update is needed to bundle it.</string>
+    <string name="experimental_refresh_error">Installed %1$s · update check failed: %2$s</string>
+    <string name="experimental_refresh_requested">Device refresh requested</string>
+    <string name="version_mega_suffix">%1$s · Mega SDK %2$s</string>
+</resources>

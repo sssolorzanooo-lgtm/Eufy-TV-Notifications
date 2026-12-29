@@ -1,0 +1,177 @@
+name: Android
+
+# Builds and releases only from main, and only when something that goes into the
+# APK changes (website and documentation changes don't make a new release).
+# Pull requests build and upload an APK artifact without publishing a release.
+# To build another branch, run the workflow by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "bridge/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "gradlew.bat"
+      - ".github/workflows/android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "bridge/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "gradlew.bat"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      # Match project build requirements (app/build.gradle.kts, AGP 8.11.1, CMakeLists.txt).
+      ANDROID_COMPILE_SDK: "36"
+      ANDROID_BUILD_TOOLS: "35.0.0"
+      ANDROID_CMAKE_VERSION: "3.22.1"
+      ANDROID_NDK_VERSION: "27.0.12077973"
+    steps:
+      - uses: actions/checkout@v4
+
+      # Matches sourceCompatibility / targetCompatibility / jvmTarget = 17 in app/build.gradle.kts.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install required Android SDK, Build-Tools, CMake, and NDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          if command -v sdkmanager >/dev/null 2>&1; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          else
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::Could not find sdkmanager under $SDK_ROOT"
+            exit 1
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
+            "platforms;android-${ANDROID_COMPILE_SDK}" \
+            "build-tools;${ANDROID_BUILD_TOOLS}" \
+            "cmake;${ANDROID_CMAKE_VERSION}" \
+            "ndk;${ANDROID_NDK_VERSION}"
+
+      # Uses gradle-8.14.3 from gradle/wrapper/gradle-wrapper.properties and caches Gradle state.
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Bundles the Eufy connection (bridge/) into the app (Node 22 matches embedded PKCS1 / build.mjs).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: bridge/package-lock.json
+
+      - name: Load signing key
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            # Strip anything that isn't base64 (Windows line endings, a byte-order mark, spaces).
+            printf '%s' "$KEYSTORE_BASE64" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "Keystore: $(stat -c %s "$RUNNER_TEMP/release.jks") bytes"
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            # Shared debug key (public, password "android"). It stays the same on every
+            # build, so each new APK installs over the last one. Never change it.
+            tr -cd 'A-Za-z0-9+/=' <<'KEY' | base64 -d > "$RUNNER_TEMP/shared-debug.p12"
+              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
+          KEY
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/shared-debug.p12" >> "$GITHUB_ENV"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        env:
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'android' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "eufy-tv-notifications-0.1.${BUILD_NUMBER}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eufy-tv-notifications-0.1.${{ github.run_number }}
+          path: eufy-tv-notifications-*.apk
+
+      - name: Publish release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.1.${BUILD_NUMBER}" eufy-tv-notifications-*.apk \
+            --title "v0.1.${BUILD_NUMBER}" \
+            --generate-notes

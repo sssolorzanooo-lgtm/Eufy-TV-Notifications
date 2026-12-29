@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Eufy TV Notifications">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#143040"/>
+      <stop offset="100%" stop-color="#081018"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(64 64) scale(16)" filter="url(#glow)" fill="none" stroke="#00E5E8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="3.55" r="1.35" stroke-width="1.25"/>
+    <path d="M12,4.9 C8.4,4.9 6.0,7.5 6.0,11.1 L6.0,14.7 C6.0,16.1 5.1,17.0 4.0,17.7 L20.0,17.7 C18.9,17.0 18.0,16.1 18.0,14.7 L18.0,11.1 C18.0,7.5 15.6,4.9 12,4.9 Z" stroke-width="1.35"/>
+    <path d="M9.6,17.8 C9.6,19.45 10.67,20.75 12,20.75 C13.33,20.75 14.4,19.45 14.4,17.8" stroke-width="1.35"/>
+  </g>
+</svg>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:key="problem_category" app:title="Problem" app:isPreferenceVisible="false" app:iconSpaceReserved="false">
+        <Preference app:key="problem" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_category_home" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="service_enabled"
+            app:defaultValue="true"
+            app:title="Watch for doorbell and motion"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="account"
+            app:title="Eufy account"
+            app:iconSpaceReserved="false" />
+        <MultiSelectListPreference
+            app:key="popup_cameras"
+            app:title="Cameras that pop up"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="snooze_status_home"
+            app:title="@string/snooze_status_title"
+            app:isPreferenceVisible="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_category_main" app:iconSpaceReserved="false">
+        <PreferenceScreen
+            app:key="screen_when"
+            app:title="@string/settings_screen_alerts"
+            app:summary="@string/screen_when_summary"
+            app:iconSpaceReserved="false">
+
+            <PreferenceCategory app:title="@string/settings_category_triggers" app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat app:key="trigger_ring" app:defaultValue="true" app:title="Doorbell rings" app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat app:key="trigger_motion" app:defaultValue="true" app:title="Motion detected" app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat app:key="trigger_person" app:defaultValue="true" app:title="Person detected" app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="show_when"
+                    app:defaultValue="always"
+                    app:entries="@array/show_when_names"
+                    app:entryValues="@array/show_when_values"
+                    app:title="Show"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:title="@string/settings_category_timing" app:iconSpaceReserved="false">
+                <ListPreference
+                    app:key="cooldown"
+                    app:defaultValue="10"
+                    app:entries="@array/cooldown_names"
+                    app:entryValues="@array/cooldown_values"
+                    app:title="Wait between motion pop-ups"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat
+                    app:key="extend_on_motion"
+                    app:defaultValue="true"
+                    app:title="Stay up while motion continues"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:title="@string/priority_category_title" app:iconSpaceReserved="false">
+                <ListPreference
+                    app:key="camera_switching_mode"
+                    app:persistent="false"
+                    app:defaultValue="off"
+                    app:entries="@array/camera_switching_names"
+                    app:entryValues="@array/camera_switching_values"
+                    app:title="@string/camera_switching_title"
+                    app:iconSpaceReserved="false" />
+                <Preference
+                    app:key="priority_order_manage"
+                    app:title="@string/priority_manage_title"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:title="@string/snooze_category_title" app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat
+                    app:key="dismiss_snooze_enabled"
+                    app:defaultValue="true"
+                    app:title="@string/snooze_enabled_title"
+                    app:summary="@string/snooze_enabled_summary"
+                    app:iconSpaceReserved="false" />
+                <SeekBarPreference
+                    app:key="dismiss_snooze_minutes"
+                    app:defaultValue="5"
+                    app:min="1"
+                    android:max="60"
+                    app:seekBarIncrement="1"
+                    app:showSeekBarValue="true"
+                    app:dependency="dismiss_snooze_enabled"
+                    app:title="@string/snooze_minutes_title"
+                    app:summary="@string/snooze_minutes_summary"
+                    app:iconSpaceReserved="false" />
+                <Preference
+                    app:key="snooze_status"
+                    app:title="@string/snooze_status_title"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:title="Quiet hours" app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat app:key="quiet_enabled" app:defaultValue="false" app:title="Use quiet hours" app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="quiet_start"
+                    app:defaultValue="23"
+                    app:dependency="quiet_enabled"
+                    app:entries="@array/hour_names"
+                    app:entryValues="@array/hour_values"
+                    app:title="From"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="quiet_end"
+                    app:defaultValue="7"
+                    app:dependency="quiet_enabled"
+                    app:entries="@array/hour_names"
+                    app:entryValues="@array/hour_values"
+                    app:title="Until"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat
+                    app:key="quiet_allow_ring"
+                    app:defaultValue="true"
+                    app:dependency="quiet_enabled"
+                    app:title="Still show doorbell rings"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+        </PreferenceScreen>
+
+        <PreferenceScreen
+            app:key="screen_appearance"
+            app:title="@string/settings_screen_appearance"
+            app:summary="@string/screen_appearance_summary"
+            app:iconSpaceReserved="false">
+
+            <PreferenceCategory app:title="@string/settings_category_shared" app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat
+                    app:key="show_label"
+                    app:defaultValue="true"
+                    app:title="Show camera name and time"
+                    app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat
+                    app:key="back_closes"
+                    app:defaultValue="true"
+                    app:title="Back button closes the pop-up"
+                    app:summary="While it is showing, the remote controls the pop-up instead of the app behind it"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:key="cat_awake" app:title="When the TV is on" app:iconSpaceReserved="false">
+                <ListPreference
+                    app:key="popup_mode"
+                    app:defaultValue="pip"
+                    app:entries="@array/popup_mode_names"
+                    app:entryValues="@array/popup_mode_values"
+                    app:title="Style"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SeekBarPreference
+                    app:key="popup_size"
+                    app:defaultValue="50"
+                    app:min="20"
+                    android:max="100"
+                    app:seekBarIncrement="5"
+                    app:showSeekBarValue="true"
+                    app:title="Pop-up size"
+                    app:summary="How tall the pop-up is, as % of the screen. Select it, then use left and right on the remote."
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="pip_corner"
+                    app:defaultValue="top_right"
+                    app:entries="@array/corner_names"
+                    app:entryValues="@array/corner_values"
+                    app:title="Position"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SeekBarPreference
+                    app:key="popup_duration"
+                    app:defaultValue="30"
+                    app:min="5"
+                    android:max="120"
+                    app:seekBarIncrement="5"
+                    app:showSeekBarValue="true"
+                    app:title="Seconds on screen"
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="audio"
+                    app:defaultValue="ring_only"
+                    app:entries="@array/audio_names"
+                    app:entryValues="@array/audio_values"
+                    app:title="Sound"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+
+            <PreferenceCategory app:key="cat_asleep" app:title="When the TV is asleep" app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat
+                    app:key="wake_screen"
+                    app:defaultValue="true"
+                    app:title="Wake the TV"
+                    app:summary="Off: no pop-up while the TV is asleep"
+                    app:iconSpaceReserved="false" />
+                <SwitchPreferenceCompat
+                    app:key="sleep_after"
+                    app:defaultValue="true"
+                    app:dependency="wake_screen"
+                    app:title="Put the TV back to sleep afterwards"
+                    app:summary="Not if you close the pop-up with the remote"
+                    app:iconSpaceReserved="false" />
+                <Preference
+                    app:key="sleep_permission"
+                    app:dependency="wake_screen"
+                    app:title="Allow putting the TV to sleep"
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="asleep_popup_mode"
+                    app:defaultValue="fullscreen"
+                    app:dependency="wake_screen"
+                    app:entries="@array/popup_mode_names"
+                    app:entryValues="@array/popup_mode_values"
+                    app:title="Style"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SeekBarPreference
+                    app:key="asleep_popup_size"
+                    app:defaultValue="50"
+                    app:min="20"
+                    android:max="100"
+                    app:seekBarIncrement="5"
+                    app:showSeekBarValue="true"
+                    app:dependency="wake_screen"
+                    app:title="Pop-up size"
+                    app:summary="How tall the pop-up is, as % of the screen. Select it, then use left and right on the remote."
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="asleep_pip_corner"
+                    app:defaultValue="top_right"
+                    app:dependency="wake_screen"
+                    app:entries="@array/corner_names"
+                    app:entryValues="@array/corner_values"
+                    app:title="Position"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+                <SeekBarPreference
+                    app:key="asleep_popup_duration"
+                    app:defaultValue="30"
+                    app:min="5"
+                    android:max="120"
+                    app:seekBarIncrement="5"
+                    app:showSeekBarValue="true"
+                    app:dependency="wake_screen"
+                    app:title="Seconds on screen"
+                    app:iconSpaceReserved="false" />
+                <ListPreference
+                    app:key="asleep_audio"
+                    app:defaultValue="ring_only"
+                    app:dependency="wake_screen"
+                    app:entries="@array/audio_names"
+                    app:entryValues="@array/audio_values"
+                    app:title="Sound"
+                    app:useSimpleSummaryProvider="true"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+        </PreferenceScreen>
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_category_system" app:iconSpaceReserved="false">
+        <PreferenceScreen
+            app:key="screen_test"
+            app:title="@string/settings_screen_test"
+            app:summary="@string/settings_screen_test_summary"
+            app:iconSpaceReserved="false">
+            <Preference app:key="setup_guide" app:title="@string/setup_again" app:summary="@string/setup_again_summary" app:iconSpaceReserved="false" />
+            <Preference app:key="status_service" app:title="Background service" app:iconSpaceReserved="false" />
+            <Preference app:key="status_overlay" app:title="Show over other apps" app:iconSpaceReserved="false" />
+            <Preference app:key="battery" app:title="Battery and standby" app:iconSpaceReserved="false" />
+            <Preference app:key="test_popup" app:title="Show a test pop-up" app:iconSpaceReserved="false" />
+            <Preference app:key="test_popup_delayed" app:title="Show a test pop-up in 15 seconds" app:summary="Time to open another app, start the screensaver or put the TV to sleep first" app:iconSpaceReserved="false" />
+        </PreferenceScreen>
+
+        <PreferenceScreen
+            app:key="screen_advanced"
+            app:title="@string/settings_screen_advanced"
+            app:summary="@string/settings_screen_advanced_summary"
+            app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:key="local_only"
+                app:defaultValue="true"
+                app:title="Keep video on my home network"
+                app:summary="Off: allow Eufy's relay if a direct connection fails"
+                app:iconSpaceReserved="false" />
+            <SwitchPreferenceCompat
+                app:key="keep_awake"
+                app:defaultValue="true"
+                app:title="Stay connected while the TV sleeps"
+                app:summary="Faster pop-ups after standby, uses a little more power"
+                app:iconSpaceReserved="false" />
+            <ListPreference
+                app:key="problem_reminder"
+                app:defaultValue="30"
+                app:entries="@array/reminder_names"
+                app:entryValues="@array/reminder_values"
+                app:title="Remind me on screen when something is wrong"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+            <PreferenceCategory
+                app:key="experimental_category"
+                app:title="@string/experimental_category_title"
+                app:iconSpaceReserved="false">
+                <SwitchPreferenceCompat
+                    app:key="experimental_add_devices"
+                    app:defaultValue="false"
+                    app:persistent="false"
+                    app:title="@string/experimental_add_devices_title"
+                    app:summary="@string/experimental_add_devices_summary_static"
+                    app:iconSpaceReserved="false" />
+                <Preference
+                    app:key="experimental_refresh_devices"
+                    app:title="@string/experimental_refresh_title"
+                    app:iconSpaceReserved="false" />
+            </PreferenceCategory>
+        </PreferenceScreen>
+
+        <PreferenceScreen
+            app:key="screen_backup"
+            app:title="@string/backup_title"
+            app:summary="@string/backup_summary"
+            app:iconSpaceReserved="false">
+            <Preference
+                app:key="backup_permission"
+                app:title="@string/backup_permission_title"
+                app:iconSpaceReserved="false" />
+            <Preference
+                app:key="backup_location"
+                app:title="@string/backup_location_title"
+                app:selectable="false"
+                app:iconSpaceReserved="false" />
+            <Preference
+                app:key="backup_save"
+                app:title="@string/backup_save_title"
+                app:summary="@string/backup_save_summary"
+                app:iconSpaceReserved="false" />
+            <Preference
+                app:key="backup_restore"
+                app:title="@string/backup_restore_title"
+                app:summary="@string/backup_restore_summary"
+                app:iconSpaceReserved="false" />
+        </PreferenceScreen>
+
+        <PreferenceScreen
+            app:key="screen_updates"
+            app:title="Updates"
+            app:summary="Check for a new version"
+            app:iconSpaceReserved="false">
+            <ListPreference
+                app:key="updates_check_every"
+                app:defaultValue="24"
+                app:persistent="false"
+                app:entries="@array/update_check_names"
+                app:entryValues="@array/update_check_values"
+                app:title="Check for updates"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+            <ListPreference
+                app:key="updates_remind"
+                app:defaultValue="24"
+                app:persistent="false"
+                app:entries="@array/update_remind_names"
+                app:entryValues="@array/update_remind_values"
+                app:title="Remind me about a new version"
+                app:summary="%s. Never over a doorbell pop-up."
+                app:iconSpaceReserved="false" />
+            <Preference app:key="updates_check" app:title="Check for updates now" app:iconSpaceReserved="false" />
+            <Preference app:key="updates_permission" app:title="Allow installing updates" app:iconSpaceReserved="false" />
+        </PreferenceScreen>
+
+        <Preference app:key="version" app:title="Version" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
