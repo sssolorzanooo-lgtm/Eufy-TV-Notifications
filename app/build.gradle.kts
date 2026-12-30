@@ -33,11 +33,11 @@ val hasNativeBuildTools =
     .any { File(it, "cmake/3.22.1").exists() && File(it, "ndk").exists() }
 
 android {
-  namespace = "io.github.adamstottdev.eufytv"
+  namespace = "com.aistudio.eufytv.notifications"
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "io.github.adamstottdev.eufytv"
+    applicationId = "com.aistudio.eufytv.notifications"
     minSdk = 24
     targetSdk = 35
     versionCode = buildNumber

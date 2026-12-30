@@ -40,7 +40,7 @@ When something stops the pop-ups working, a red message appears on screen and re
 Show the test pop-up (your camera, live) without touching the TV, optionally after a delay so you can start the screensaver or a video first:
 
 ```
-adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --el delay_ms 0
+adb shell am broadcast -a com.aistudio.eufytv.notifications.TEST_POPUP -n com.aistudio.eufytv.notifications/.service.TestTriggerReceiver --el delay_ms 0
 ```
 
 Add `--es look ring` (or `motion`, `person`) to see the small card that shows while the video connects.
@@ -48,7 +48,7 @@ Add `--es look ring` (or `motion`, `person`) to see the small card that shows wh
 The app keeps a short log of doorbell events, connection changes and how long each pop-up took:
 
 ```
-adb shell cat /sdcard/Android/data/io.github.adamstottdev.eufytv/files/events.log
+adb shell cat /sdcard/Android/data/com.aistudio.eufytv.notifications/files/events.log
 ```
 
 Save the TV's recent log to a file, to look through or attach to an issue:

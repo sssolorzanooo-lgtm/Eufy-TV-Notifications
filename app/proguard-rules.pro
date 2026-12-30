@@ -23,6 +23,6 @@
 }
 
 # Keep JNI entry points for 32-bit Node.js launcher.
--keepclasseswithmembernames class io.github.adamstottdev.eufytv.eufy.Node32 {
+-keepclasseswithmembernames class com.aistudio.eufytv.notifications.eufy.Node32 {
     native <methods>;
 }

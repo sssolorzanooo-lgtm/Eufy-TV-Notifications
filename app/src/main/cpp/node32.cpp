@@ -25,7 +25,7 @@ std::string toString(JNIEnv* env, jstring s) {
 
 /** Runs a script and returns Node's exit code, or -1 if Node could not be started. Blocks until Node ends. */
 extern "C" JNIEXPORT jint JNICALL
-Java_io_github_adamstottdev_eufytv_eufy_Node32_run(
+Java_com_aistudio_eufytv_notifications_eufy_Node32_run(
     JNIEnv* env, jobject, jstring script, jstring logFile, jobjectArray environment) {
     // node::Start(int, char**). Looked up by name so the build doesn't need Node's headers.
     using StartFn = int (*)(int, char**);
