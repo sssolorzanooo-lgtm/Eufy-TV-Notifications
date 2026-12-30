@@ -3,6 +3,7 @@ package io.github.adamstottdev.eufytv.service
 import android.content.Context
 import android.graphics.Color
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
@@ -11,13 +12,17 @@ import android.os.PowerManager
 import android.provider.Settings as AndroidSettings
 import android.util.Log
 import android.view.Gravity
+import android.view.KeyEvent
+import android.view.TouchDelegate
 import android.view.View
 import android.view.WindowManager
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import io.github.adamstottdev.eufytv.R
 import io.github.adamstottdev.eufytv.eufy.BridgeState
 import io.github.adamstottdev.eufytv.eufy.EufyConnection
+import io.github.adamstottdev.eufytv.isTv
 import io.github.adamstottdev.eufytv.settings.Settings
 import io.github.adamstottdev.eufytv.settings.SetupActivity
 import io.github.adamstottdev.eufytv.settings.SignInActivity
@@ -75,40 +80,102 @@ class ProblemAlerts(private val context: Context) {
             return
         }
         hideBanner()
+        val isTv = app.isTv()
         val dp = app.resources.displayMetrics.density
-        val view = TextView(app).apply {
-            this.text = text
-            setTextColor(Color.WHITE)
-            textSize = 18f
-            setPadding((20 * dp).toInt(), (14 * dp).toInt(), (20 * dp).toInt(), (14 * dp).toInt())
+        val padH = (20 * BANNER_SCALE * dp).toInt()
+        val padV = (14 * BANNER_SCALE * dp).toInt()
+        val radius = 12f * BANNER_SCALE * dp
+
+        val container = object : LinearLayout(app) {
+            override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+                if (isTv && (event.keyCode == KeyEvent.KEYCODE_BACK || event.keyCode == KeyEvent.KEYCODE_ESCAPE)) {
+                    if (event.action == KeyEvent.ACTION_UP) hideBanner()
+                    return true
+                }
+                return super.dispatchKeyEvent(event)
+            }
+        }.apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(padH, padV, if (isTv) padH else (padH * 0.6f).toInt(), padV)
             background = GradientDrawable().apply {
                 setColor(if (error) 0xEEB3261E.toInt() else 0xEE1E6B32.toInt())
-                cornerRadius = 12 * dp
+                cornerRadius = radius
             }
-            maxWidth = (app.resources.displayMetrics.widthPixels * 0.6f).toInt()
+            if (isTv) {
+                isFocusable = true
+                isFocusableInTouchMode = true
+            }
         }
+
+        val messageView = TextView(app).apply {
+            this.text = text
+            setTextColor(Color.WHITE)
+            textSize = 18f * BANNER_SCALE
+            maxWidth = (app.resources.displayMetrics.widthPixels * 0.6f * BANNER_SCALE).toInt()
+        }
+        container.addView(
+            messageView,
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
+        )
+
+        if (!isTv) {
+            val closeButton = TextView(app).apply {
+                this.text = "×"
+                setTextColor(0xE6FFFFFF.toInt())
+                textSize = 15f
+                gravity = Gravity.CENTER
+                contentDescription = app.getString(R.string.popup_close)
+                isClickable = true
+                isFocusable = false
+                setPadding((10 * dp).toInt(), (2 * dp).toInt(), (4 * dp).toInt(), (2 * dp).toInt())
+                setOnClickListener { hideBanner() }
+            }
+            container.addView(
+                closeButton,
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
+            )
+            // Expand the close button's tap target without enlarging the compact banner.
+            container.post {
+                val rect = Rect()
+                closeButton.getHitRect(rect)
+                val extra = (16 * dp).toInt()
+                rect.top = (rect.top - extra).coerceAtLeast(0)
+                rect.bottom = (rect.bottom + extra).coerceAtMost(container.height)
+                rect.left = (rect.left - extra).coerceAtLeast(0)
+                rect.right = (rect.right + extra).coerceAtMost(container.width)
+                container.touchDelegate = TouchDelegate(rect, closeButton)
+            }
+        }
+
         val overlayType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         } else {
             @Suppress("DEPRECATION")
             WindowManager.LayoutParams.TYPE_SYSTEM_ALERT
         }
+        val flags = if (isTv) {
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+        } else {
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+        }
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             overlayType,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            flags,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = (24 * dp).toInt()
+            y = (24 * BANNER_SCALE * dp).toInt()
             title = "Doorbell problem"
         }
         try {
-            (app.getSystemService(Context.WINDOW_SERVICE) as WindowManager).addView(view, lp)
-            banner = view
-            main.postDelayed(removeBanner, if (error) 15_000L else 6_000L)
+            (app.getSystemService(Context.WINDOW_SERVICE) as WindowManager).addView(container, lp)
+            if (isTv) container.requestFocus()
+            banner = container
+            main.postDelayed(removeBanner, BANNER_DURATION_MS)
         } catch (e: Exception) {
             Log.w(TAG, "Banner failed, using a toast", e)
             Toast.makeText(app, text, Toast.LENGTH_LONG).show()
@@ -127,6 +194,9 @@ class ProblemAlerts(private val context: Context) {
 
     companion object {
         private const val TAG = "ProblemAlerts"
+        /** Scale factor to make the problem alert banner 40% smaller than the original size. */
+        private const val BANNER_SCALE = 0.6f
+        private const val BANNER_DURATION_MS = 5_000L
         /** How long a dropped connection is retried quietly before telling the user. */
         private const val GRACE_MS = 5 * 60_000L
 

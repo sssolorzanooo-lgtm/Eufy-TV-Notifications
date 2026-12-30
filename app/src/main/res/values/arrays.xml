@@ -88,12 +88,16 @@
         <item>Every 15 minutes</item>
         <item>Every 30 minutes</item>
         <item>Every hour</item>
+        <item>Once a day</item>
+        <item>Once a week</item>
         <item>Only once</item>
     </string-array>
     <string-array name="reminder_values">
         <item>15</item>
         <item>30</item>
         <item>60</item>
+        <item>1440</item>
+        <item>10080</item>
         <item>0</item>
     </string-array>
     <string-array name="update_check_names">
