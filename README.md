@@ -11,7 +11,6 @@
 [Download Latest Release](https://github.com/sssolorzanooo-lgtm/Eufy-TV-Notifications/releases/latest)
 
 </div>
----
 
 ## About
 
